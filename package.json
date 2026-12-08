@@ -1,0 +1,73 @@
+{
+  "name": "mipdf-personal",
+  "version": "1.0.0",
+  "description": "MiPDF - Suite personal de herramientas PDF para Windows (Unir, Dividir, Extraer, Comprimir, Rotar) 100% local y privada",
+  "author": "MiPDF Personal",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:win": "vite build && electron-builder --win dir --x64 && makensis scripts/installer.nsi",
+    "test:engine": "node tests/test-engine.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.2.0"
+  },
+  "build": {
+    "appId": "com.mipdf.personal",
+    "productName": "MiPDF",
+    "copyright": "Copyright © 2026 MiPDF Personal",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/icon.png",
+      "assets/icon.ico",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "${productName}-Setup-${version}-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MiPDF",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "installerLanguages": [
+        "es_ES",
+        "en_US"
+      ],
+      "language": "1034",
+      "displayLanguageSelector": false,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  }
+}
